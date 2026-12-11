@@ -39,13 +39,20 @@ export function Messages({ state }) {
   )
 }
 
-export function Field({ label, name, form, set, errors = {}, options, ...props }) {
+export function Field({ label, name, form, set, errors = {}, options, datalist, ...props }) {
   const value = form[name] ?? ''
   const change = (e) => set({ ...form, [name]: e.target.value })
   return (
     <label className="field">
       <span>{label}</span>
-      {options ? (
+      {options && datalist ? (
+        <>
+          <input name={name} value={value} onChange={change} list={datalist} {...props} />
+          <datalist id={datalist}>
+            {options.map((o) => <option key={o.value ?? o} value={o.value ?? o}>{o.label ?? o}</option>)}
+          </datalist>
+        </>
+      ) : options ? (
         <select name={name} value={value} onChange={change} {...props}>
           <option value="">Choose…</option>
           {options.map((o) => <option key={o.value ?? o} value={o.value ?? o}>{o.label ?? o}</option>)}

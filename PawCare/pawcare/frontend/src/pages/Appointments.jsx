@@ -70,7 +70,8 @@ export default function Appointments({ user }) {
             options={services.filter((s) => s.active).map((s) => ({ value: s.id, label: `${s.name} · ${s.durationMinutes} min · ₱${s.price}` }))} />
           <Field label="3. Veterinarian" name="vetId" {...input} options={vets.map((v) => ({ value: v.id, label: v.fullName }))} />
           <Field label="Date" name="date" type="date" {...input} />
-          <Field label="4. Time slot" name="time" options={slots} {...input} />
+          <Field label="4. Time slot" name="time" type="time" step="900" options={slots} datalist="free-time-slots"
+            min={slots[0] || undefined} max={slots.at(-1) || undefined} {...input} />
           <Field label="Reason (optional)" name="reason" maxLength={300} {...input} />
           {ready && !slots.length && <p className="empty">{slotError || 'No free slots on this date. Try another date or vet.'}</p>}
           <div>

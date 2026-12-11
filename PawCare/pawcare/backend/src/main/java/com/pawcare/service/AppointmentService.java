@@ -6,7 +6,7 @@ import java.util.*;
 
 /** Core feature: appointment booking. */
 public class AppointmentService {
-    private static final int SLOT_STEP_MINUTES = 30;
+    private static final int SLOT_STEP_MINUTES = 15;
     private static final int MAX_DAYS_AHEAD = 90;
     private static final Duration OWNER_NOTICE = Duration.ofHours(24);
 
