@@ -1,0 +1,14 @@
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/PawCareApplication.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/core/ApiException.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/core/Passwords.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/core/Store.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/core/Tokens.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/service/AccountService.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/service/AppointmentService.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/service/ClinicService.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/service/Docs.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/service/Input.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/store/FirestoreStore.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/store/MemoryStore.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/web/ApiController.java
+/workspaces/PawCare2_New/PawCare/pawcare/backend/src/main/java/com/pawcare/web/Router.java

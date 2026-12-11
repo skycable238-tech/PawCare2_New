@@ -16,7 +16,12 @@ class RulesTest {
     private String admin, owner, other, vet, vetId, petId, serviceId;
 
     private Object call(String method, String path, String token, Map<String, Object> body) {
-        return router.handle(method, path, Map.of(), body, token);
+        Map<String, String> query = "GET".equals(method)
+                ? body.entrySet().stream().collect(java.util.stream.Collectors.toMap(
+                        Map.Entry::getKey, entry -> String.valueOf(entry.getValue())))
+                : Map.of();
+        Map<String, Object> requestBody = "GET".equals(method) ? Map.of() : body;
+        return router.handle(method, path, query, requestBody, token);
     }
 
     private Map<String, Object> obj(String method, String path, String token, Map<String, Object> body) {
@@ -97,6 +102,14 @@ class RulesTest {
         assertEquals(409, status(() -> call("POST", "appointments", owner, booking("2026-12-07", "12:00")))); // closed
         assertEquals(404, status(() -> call("POST", "appointments", other, booking("2026-12-07", "10:00")))); // not their pet
         assertEquals(403, status(() -> call("POST", "appointments", vet, booking("2026-12-07", "10:00"))));
+    }
+
+    @Test
+    void freeSlotsUseFifteenMinuteIntervals() {
+        List<?> slots = (List<?>) call("GET", "slots", owner,
+                Map.of("vetId", vetId, "serviceId", serviceId, "date", "2026-12-07"));
+        assertTrue(slots.contains("09:00"));
+        assertTrue(slots.contains("09:15"));
     }
 
     @Test
